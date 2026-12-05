@@ -88,7 +88,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 flex: 2,
                 child: Container(
                   alignment: Alignment.bottomRight,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -96,17 +96,22 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                       Text(
                         _engine.expression,
                         key: const Key('expression'),
+                        maxLines: 1,
                         style: TextStyle(fontSize: 24, color: colors.onSurfaceVariant),
                       ),
-                      const SizedBox(height: 8),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          _engine.display,
-                          key: const Key('display'),
-                          maxLines: 1,
-                          style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w300),
+                      const SizedBox(height: 4),
+                      // Flexible lets the big number shrink on short screens
+                      // (e.g. landscape) instead of overflowing.
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.bottomRight,
+                          child: Text(
+                            _engine.display,
+                            key: const Key('display'),
+                            maxLines: 1,
+                            style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w300),
+                          ),
                         ),
                       ),
                     ],
