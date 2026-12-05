@@ -26,6 +26,17 @@ flutter run
 flutter test
 ```
 
+## Android APK builds
+
+Every push or merge into `main` runs the **Build APK** GitHub Actions
+workflow (`.github/workflows/build-apk.yml`). It analyzes and tests the
+code, then builds a release APK. Download it from the workflow run's
+**Artifacts** section on the Actions tab. You can also start it by hand
+with **Run workflow**.
+
+The APK is signed with a debug key, so it is fine for testing but not for
+the Play Store.
+
 ## Layout
 
 - `lib/calculator_engine.dart` – calculator logic (no UI)
