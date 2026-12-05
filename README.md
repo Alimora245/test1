@@ -28,7 +28,7 @@ flutter test
 
 ## Android APK builds
 
-Every push or merge into `main` runs the **Build APK** GitHub Actions
+Every pull request into `main`, and every push or merge into `main`, runs the **Build APK** GitHub Actions
 workflow (`.github/workflows/build-apk.yml`). It analyzes and tests the
 code, then builds a release APK. Download it from the workflow run's
 **Artifacts** section on the Actions tab. You can also start it by hand
